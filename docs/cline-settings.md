@@ -17,6 +17,24 @@ enter in the Cline settings panel. The same values are in
 | Auto-approve: all commands, browser, external files | Off | Anything destructive or outside the workspace still asks. |
 | Max auto-approved requests | 20 | Stops a runaway loop. |
 
+## A note on auto-approve
+
+Auto-approve trades safety for speed, so know what each switch actually allows:
+
+- **"Safe commands" is the model's own judgement.** Cline asks the model to flag each command
+  as needing approval or not, and runs the unflagged ones straight away. A small local model
+  can misjudge that. The `.clinerules/02-safety.md` rules help, but they are not a sandbox.
+- **Edits are applied without review.** Work in a git repository with a clean tree before
+  starting a task, so every change shows up in `git diff` and can be reverted.
+- **MCP tools run without asking.** Only enable this if every configured MCP server is one you
+  trust; turn it off as soon as you add one that can write, delete or reach the network.
+- **Nothing outside the workspace is auto-approved.** Reading or editing external files, running
+  any other command and using the browser all still ask.
+- **The request limit is a circuit breaker, not a guard.** After 20 auto-approved requests
+  Cline stops and asks; lower it while you are still getting used to a new model.
+
+If in doubt, turn auto-approve off for the first few tasks and watch what the agent asks to do.
+
 ## Tuning
 
 - **More context.** Raise `num_ctx` to 24k or 32k only if you have RAM to spare; the KV cache
