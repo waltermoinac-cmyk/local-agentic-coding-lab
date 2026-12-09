@@ -1,0 +1,61 @@
+name: Setup problem
+description: Something in this setup does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bugs in Continue, Cline or Ollama themselves belong in their own repositories.
+        **Do not paste API keys, tokens or personal paths.** Replace your username with `<you>`.
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Setup variant
+      options:
+        - Ollama on Windows, tools in WSL (documented setup)
+        - Ollama and tools on Windows only
+        - Ollama inside WSL
+        - Native Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Cline (agent)
+        - Continue (chat / autocomplete / embeddings)
+        - Ollama / networking
+        - scripts/install.sh
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Versions and hardware.
+      value: |
+        - Ollama version:
+        - Model(s) and num_ctx:
+        - Cline / Continue version:
+        - GPU and VRAM:
+        - RAM:
+        - OS:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Relevant error messages, `ollama ps` output, etc. Remove anything private first.
+      render: text
