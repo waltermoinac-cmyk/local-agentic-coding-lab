@@ -1,0 +1,25 @@
+{
+  "_comment": "Reference values only. Cline stores its settings in VS Code; enter these in the Cline settings panel (see docs/cline-settings.md). Contains no credentials.",
+  "planActSeparateModelsSetting": true,
+  "planModeApiProvider": "ollama",
+  "planModeOllamaModelId": "qwen3-coder:30b",
+  "actModeApiProvider": "ollama",
+  "actModeOllamaModelId": "qwen3-coder:30b",
+  "ollamaBaseUrl": "http://127.0.0.1:11434",
+  "ollamaApiOptionsCtxNum": "16000",
+  "requestTimeoutMs": 180000,
+  "autoApprovalSettings": {
+    "enabled": true,
+    "maxRequests": 20,
+    "actions": {
+      "readFiles": true,
+      "readFilesExternally": false,
+      "editFiles": true,
+      "editFilesExternally": false,
+      "executeSafeCommands": true,
+      "executeAllCommands": false,
+      "useBrowser": false,
+      "useMcp": true
+    }
+  }
+}

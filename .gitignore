@@ -1,0 +1,11 @@
+# Never commit tool state: it can hold chat history, code and credentials
+.continue/sessions/
+.continue/dev_data/
+.continue/index/
+.cline/
+**/secrets.json
+**/taskHistory.json
+.env
+.env.*
+*.log
+.vscode/

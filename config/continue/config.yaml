@@ -1,0 +1,34 @@
+# Continue config: copy to ~/.continue/config.yaml
+# (on Windows: %USERPROFILE%\.continue\config.yaml, because the Continue
+#  extension runs on the Windows side when VS Code is connected to WSL).
+# No API keys: every model is served by a local Ollama instance.
+name: Local Setup
+version: 1.0.0
+schema: v1
+
+models:
+  # Chat, inline edit and apply: small enough to stay fully on an 8 GB GPU.
+  - name: Qwen2.5-Coder 7B (chat)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+
+  # Autocomplete: a base (non-instruct) model, tiny so completions stay fast.
+  - name: Qwen2.5-Coder 1.5B Base (autocomplete)
+    provider: ollama
+    model: qwen2.5-coder:1.5b-base
+    apiBase: http://localhost:11434
+    roles:
+      - autocomplete
+
+  # Embeddings for @codebase / repository indexing.
+  - name: Nomic Embed Text
+    provider: ollama
+    model: nomic-embed-text:latest
+    apiBase: http://localhost:11434
+    roles:
+      - embed
