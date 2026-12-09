@@ -1,0 +1,31 @@
+name: Improvement or new variant
+description: Suggest a better model choice, a new platform variant, benchmark results or a docs change.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Model choice / tuning
+        - New platform or setup variant
+        - Benchmark results
+        - Agent rules (.clinerules)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: |
+        Measurements or experience that support it (hardware, Ollama version, model tag, num_ctx,
+        tokens/s, task results). Leave empty if not applicable.
