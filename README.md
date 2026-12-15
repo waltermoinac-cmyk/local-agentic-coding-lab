@@ -1,7 +1,32 @@
 # Local Agentic Coding Lab
 
-A reproducible setup for AI-assisted and agentic coding in VS Code that runs **entirely on
-local hardware**: no cloud API, no API keys, no code leaving the machine.
+**A coding agent that runs entirely on a laptop with an 8 GB GPU.** A 30B agent model
+(`qwen3-coder:30b`) plans, edits and runs tests in VS Code at about 40 tokens/s on an
+RTX 5070 Laptop with 32 GB RAM. No cloud API, no API keys, no code leaving the machine.
+
+| Measured on an RTX 5070 Laptop (8 GB VRAM), 32 GB RAM | |
+|---|---|
+| Agent model, `qwen3-coder:30b` (16k context, split GPU/CPU) | ~40 tokens/s, ~19 s first load |
+| Chat model, `qwen2.5-coder:7b` (fully in VRAM) | ~90 tokens/s |
+| Agent results on real tasks | see [benchmarks/](benchmarks/) |
+
+Measure your own machine with `bash benchmarks/speed.sh`, and share the numbers in an
+[issue](../../issues/new?template=improvement.yml).
+
+## Who this is for
+
+- You want an autonomous coding agent but cannot or will not send code to a cloud API
+  (company policy, client code, no budget for API keys).
+- You have a mid-range GPU (8 GB VRAM) and 32 GB RAM, common in current laptops, rather than a
+  24 GB workstation card.
+- You want a setup that is written down and reproducible, with the reasoning behind each
+  model, context and timeout choice, not a one-off blog post.
+
+Tested on Windows 11 with WSL2. Linux, macOS and other GPU sizes need the same pieces with
+different model choices; see [Hardware](#hardware) and the open
+[help wanted](../../issues?q=is%3Aopen+label%3A%22help+wanted%22) issues.
+
+## What is in it
 
 - **[Continue](https://github.com/continuedev/continue)** for autocomplete, chat and inline edits.
 - **[Cline](https://github.com/cline/cline)** as the autonomous agent (Plan / Act).
@@ -9,8 +34,8 @@ local hardware**: no cloud API, no API keys, no code leaving the machine.
 - **[Superpowers](https://github.com/obra/superpowers)** as the source of the agent's working method.
 
 This repository contains none of those tools' code. It contains how they are put together:
-which model does what, with which context window and timeouts, the agent's rules, and a
-script to reproduce it.
+which model does what, with which context window and timeouts, the agent's rules, a script
+to reproduce it and a benchmark to check it.
 
 ## Architecture
 
@@ -61,6 +86,19 @@ Rough guide:
 - **8 GB VRAM + 16 GB RAM**: drop the agent to `qwen2.5-coder:7b` or a 14B model.
 - **16 GB+ VRAM**: the 30B model fits mostly on the GPU and is much faster; consider a larger
   context window.
+
+Only the first profile is measured. Profiles for native Linux, macOS (Apple Silicon), 12 GB and
+16 GB+ GPUs are open as [help wanted](../../issues?q=is%3Aopen+label%3A%22help+wanted%22)
+issues: if you run this on different hardware, your numbers are the most useful contribution.
+
+## Benchmarks
+
+[benchmarks/](benchmarks/) has two parts:
+
+- `speed.sh` measures load time and tokens per second for each model through the Ollama API,
+  so results from different machines are comparable.
+- A fixed set of small, real coding tasks for the agent, with a pass/fail table. It shows what
+  a local 30B agent can and cannot do, which matters more than raw speed.
 
 ## Setup
 
