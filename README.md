@@ -8,7 +8,7 @@ RTX 5070 Laptop with 32 GB RAM. No cloud API, no API keys, no code leaving the m
 |---|---|
 | Agent model, `qwen3-coder:30b` (16k context, split GPU/CPU) | ~40 tokens/s, ~19 s first load |
 | Chat model, `qwen2.5-coder:7b` (fully in VRAM) | ~90 tokens/s |
-| Agent results on real tasks | see [benchmarks/](benchmarks/) |
+| Agent results on real tasks | not measured yet; the task set is in [benchmarks/](benchmarks/) |
 
 Measure your own machine with `bash benchmarks/speed.sh`, and share the numbers in an
 [issue](../../issues/new?template=improvement.yml).
@@ -97,8 +97,8 @@ issues: if you run this on different hardware, your numbers are the most useful 
 
 - `speed.sh` measures load time and tokens per second for each model through the Ollama API,
   so results from different machines are comparable.
-- A fixed set of small, real coding tasks for the agent, with a pass/fail table. It shows what
-  a local 30B agent can and cannot do, which matters more than raw speed.
+- A fixed set of small, real coding tasks for the agent, with a pass/fail table to fill in.
+  No agent results are published yet.
 
 ## Setup
 
